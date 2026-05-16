@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feature Example: Webinar Viewer Mode</title>
+</head>
+<body>
+    <h2>VideoSDK Feature: Restricted Viewer Configuration</h2>
+    <p>This example demonstrates how to restrict participant permissions, useful for webinar attendees.</p>
+    
+    <script>
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.addEventListener("load", function (event) {
+        const config = {
+          name: "Webinar Viewer",
+          meetingId: "webinar-room-456",
+          apiKey: "YOUR_API_KEY_HERE", // Replace with your API key
+          containerId: null,
+          
+          // FEATURE SHOWCASE: Restricting hardware permissions
+          micEnabled: false,
+          webcamEnabled: false,
+          participantCanToggleSelfWebcam: false, // Locked camera
+          participantCanToggleSelfMic: false,    // Locked microphone
+          chatEnabled: true,                     // Can still use text chat
+          screenShareEnabled: false,
+        };
+        const meeting = new VideoSDKMeeting();
+        meeting.init(config);
+      });
+      script.src = "https://sdk.videosdk.live/rtc-js-prebuilt/0.3.43/rtc-js-prebuilt.js";
+      document.getElementsByTagName("head").appendChild(script);
+    </script>
+</body>
+</html>

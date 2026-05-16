@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feature Example: Audio-Only Room</title>
+</head>
+<body>
+    <h2>VideoSDK Feature: Audio-Only (Voice Chat) Configuration</h2>
+    <p>This example demonstrates how to disable video and screen sharing to create a voice-only channel.</p>
+    
+    <script>
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.addEventListener("load", function (event) {
+        const config = {
+          name: "Audio Participant",
+          meetingId: "audio-room-123",
+          apiKey: "YOUR_API_KEY_HERE", // Replace with your API key
+          containerId: null,
+          
+          // FEATURE SHOWCASE: Disabling video features for audio-only
+          micEnabled: true,
+          webcamEnabled: false, 
+          participantCanToggleSelfWebcam: false, // Prevents turning on camera
+          participantCanToggleSelfMic: true,
+          chatEnabled: true,
+          screenShareEnabled: false, // Prevents screen sharing
+        };
+        const meeting = new VideoSDKMeeting();
+        meeting.init(config);
+      });
+      script.src = "https://sdk.videosdk.live/rtc-js-prebuilt/0.3.43/rtc-js-prebuilt.js";
+      document.getElementsByTagName("head").appendChild(script);
+    </script>
+</body>
+</html>
